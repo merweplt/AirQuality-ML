@@ -1,46 +1,51 @@
-# 🌍 Air Quality Analysis & Prediction Platform
+# 🌍 AirQuality-ML: Hava Kalitesi Tahmin Paneli
 
-Bu proje; çevresel veri setleri üzerinde **regresyon analizi** ve **tahminleme** yapmak amacıyla geliştirilmiş, uçtan uca (end-to-end) bir makine öğrenmesi prototipidir. Yazılım mimarisi, modülerlik ve yüksek kohezyon (cohesion) prensipleri doğrultusunda **OOP (Nesne Yönelimli Programlama)** yapısında kurgulanmıştır.
+Sıcaklık ve nem değerlerinden **PM10 partikül madde** seviyesini tahmin eden bir makine öğrenmesi projesi. Veri, SQL veritabanında saklanır. Tahminler interaktif bir **Streamlit** paneliyle sunulur.
 
-## 🛠️ Teknik Mimari ve Analiz
+![Model sonucu](outputs/sonuc.png)
 
-### 🧠 Makine Öğrenmesi (ML) Modeli
-* **Algoritma:** Modelde, non-lineer veri ilişkilerini modelleme yeteneği yüksek olan **Random Forest Regressor** algoritması tercih edilmiştir.
-* **Ensemble Learning:** Karar ağaçları tabanlı bu toplu öğrenme yöntemi ile düşük varyans ve yüksek genelleyebilme kapasitesi hedeflenmiştir.
-* **Metrikler:** Model performansı **Mean Squared Error (MSE)** üzerinden evalüe edilerek, tahmin hatası minimize edilmiştir.
+## ✨ Özellikler
 
+- **Random Forest regresyonu:** Sıcaklık ve nemden PM10 tahmini (scikit-learn)
+- **Veritabanı katmanı:** SQLAlchemy ile veri kaydetme ve okuma. Varsayılan SQLite, bağlantı adresi değiştirilerek PostgreSQL de kullanılabilir.
+- **İnteraktif panel:** Kaydırıcılarla anlık tahmin, kirlilik uyarısı, konum haritası ve veri tablosu
+- **Model değerlendirmesi:** Eğitim/test ayrımı ve MSE (ortalama kare hata) ölçümü
 
+## 🛠 Teknolojiler
 
-### 🏗️ Yazılım Katmanları
-* **Data Access Layer (DAL):** `DatabaseManager` sınıfı üzerinden **SQLAlchemy** entegrasyonu ile SQLite veritabanı yönetimi sağlanmıştır.
-* **Business Logic Layer:** AI modelinin eğitim (training) ve çıkarım (inference) süreçleri `AirQualityModel` sınıfı içinde kapsüllenmiştir (encapsulation).
-* **Presentation Layer:** Kullanıcı etkileşimi, reaktif bir yapı sunan **Streamlit framework**'ü üzerinden asenkron olarak yönetilmektedir.
+Python · pandas · scikit-learn · SQLAlchemy · SQLite · Streamlit · Matplotlib
 
+## 📁 Proje Yapısı
 
+```
+AirQuality-ML/
+├── app.py              # Streamlit paneli
+├── src/
+│   ├── main.py         # Veriyi veritabanına yazar, modeli eğitir, grafiği üretir
+│   ├── model.py        # AirQualityModel (RandomForestRegressor)
+│   └── database.py     # DatabaseManager (SQLAlchemy)
+├── outputs/            # Üretilen grafikler
+└── requirements.txt
+```
 
-### 📊 Veri Görselleştirme ve Dashboard
-* **Regresyon Analizi:** Bağımsız değişkenler (sıcaklık, nem) ile hedef değişken (PM10) arasındaki korelasyon, **Matplotlib** üzerinden regresyon doğrusu ile görselleştirilmiştir.
-* **İnteraktif Dashboard:** Kullanıcının dinamik veri girişi yapmasına olanak tanıyan, CSS ile özelleştirilmiş bir arayüz tasarlanmıştır.
-
-## 📂 Dosya Organizasyonu
-* `app.py`: Ana uygulama giriş noktası ve UI katmanı.
-* `src/database.py`: Veritabanı işlemleri ve SQL sorgu yönetimi.
-* `src/model.py`: ML algoritma implementasyonu ve model eğitimi.
-* `outputs/`: Model çıktılarının ve grafiklerin saklandığı statik dizin.
-
-## ⚙️ Gereksinimler ve Çalıştırma
-Projenin bağımlılıklarını yüklemek ve yerel sunucuda ayağa kaldırmak için:
+## 🚀 Kurulum ve Çalıştırma
 
 ```bash
+git clone https://github.com/merweplt/AirQuality-ML.git
+cd AirQuality-ML
 pip install -r requirements.txt
+
+# 1) Veritabanını oluştur, modeli eğit ve grafiği üret
+python src/main.py
+
+# 2) Paneli başlat
 streamlit run app.py
-Geliştirici: Merve | Bilgisayar Mühendisi Adayı
+```
 
+## 📌 Notlar ve Geliştirme Planı
 
-### 📤 GitHub'a Fırlatma (Update)
-Dosyayı kaydettikten sonra terminale şu komutları sırayla yaz:
+Bu sürüm, uçtan uca akışı (veri → veritabanı → model → arayüz) göstermek için **12 örnek ölçümle** çalışır. Planlanan geliştirmeler:
 
-```powershell
-git add README.md
-git commit -m "docs: implement advanced technical documentation"
-git push
+- [ ] Gerçek istasyon verisiyle eğitim (ör. Çevre ve Şehircilik Bakanlığı hava kalitesi verileri)
+- [ ] Rüzgâr hızı ve basınç gibi ek özellikler
+- [ ] Panelde bölge seçimine göre farklı istasyon verisi
